@@ -9,6 +9,17 @@
 
 Get zone id from longitude and latitude. Returns zone id if the address is represented by Latitude Longitude.   
 
+<details><summary>CLICK ME</summary>
+<p>
+
+#### yes, even hidden code blocks!  
+```python
+print("hello world!")
+```
+
+</p>
+</details>
+
 #### Error  
 If the address falls outside the geography, it will return the following error:  
 **error**: &nbsp;&nbsp; Area is not under geofencing  
