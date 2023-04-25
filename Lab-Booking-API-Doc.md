@@ -1,3 +1,5 @@
+This is a sample document of an original API.   
+
 ## Authorization &nbsp;&nbsp;&nbsp;&nbsp; $\textcolor{grey}{\textsf{API Key}}$   
 * **key**: &nbsp;&nbsp;&nbsp;&nbsp; key
 * **value**: &nbsp;&nbsp;&nbsp;&nbsp; \<value>  
