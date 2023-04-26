@@ -133,7 +133,7 @@ Collection_date is not in date format YYYY-MM-DD | Incorrect format. Should be Y
 
 ### $\textcolor{green}{\textsf{GET}}$  &nbsp;&nbsp;&nbsp;&nbsp;   Package data  
 
-Rest API endpoint: &nbsp;&nbsp; `{{host}}/api/v1/package/center-crmdata/   
+Rest API endpoint: &nbsp;&nbsp; `{{host}}/api/v1/package/center-crmdata/`   
 
 This API endpoint returns the package details list based on packages selected by the partner.   
 
@@ -195,3 +195,95 @@ Case | Message |
 The API Key is invalid and doesn't match | Invalid key, Please provide a valid key    
 
 ------------------------
+
+### $\textcolor{green}{\textsf{GET}}$  &nbsp;&nbsp;&nbsp;&nbsp;   Coupon  
+
+Rest API endpoint: &nbsp;&nbsp; `{{host}}/api/v1/coupon/center/partner-data/`   
+
+This REST API endpoint is used to fetch coupon details using coupon code.
+   
+
+#### Response:   
+- coupon_id 
+- name 
+- code
+- minimum_price
+- discount
+- org_type     
+
+A successful response `200 OK` will look like:   
+```json
+{
+  "links": {
+    "next": null,
+    "previous": null
+  },
+  "count": 1,
+  "page_size": 50,
+  "results": [
+    {
+      "coupon_id": "374",
+      "name": "MEDDIBUDDY10",
+      "code": "MEDDIBUDDY10",
+      "minimum_price": 500,
+      "discount": 10,
+      "usergroup": [],
+      "discount_type": "amount",
+      "valid_once_per_user": false,
+      "is_active": true,
+      "tnc": "",
+      "org_type": "homedx",
+      "customer": {},
+      "is_red_cash": false
+    }
+  ]
+}
+```
+
+**Note:** coupon_id is used to apply a discount on the total amount. It is used for "create booking" REST API endpoint.   
+
+#### Error    
+`400 Bad Request`   
+Case | Message |
+-- | ---- 
+The API Key is invalid and doesn't match | Invalid key, Please provide a valid key    
+
+------------------------
+
+### $\textcolor{orange}{\textsf{POST}}$  &nbsp;&nbsp;&nbsp;&nbsp;   Create Booking    
+
+Rest API endpoint: &nbsp;&nbsp; `{{host}}/api/v1/booking/open-data/`   
+
+This API endpoint is used to create bookings.     
+
+##### Query Params  
+
+Params | Required | Description | Example
+---|---|---|---
+Booking_date | Yes | Date YYYY-MM-DD format and not enter past date from current date | 2022-02-07
+Collection_date | Yes | Date YYYY-MM-DD format and not enter past date from current date | 2022-02-07
+Collection_slot | Yes | Integer- Enter Valid collection slot from Time slot based API | 4
+Customer_name | Yes | String - max length: 200 | some name
+Customer_age | Yes | Integer : Valid age | 30
+Customer_gender | Yes | String - Valid Values - Male and Female | Male
+Customer_email | Yes | Valid Email id | test@test.com
+Customer_phonenumber | Yes | A valid phone number is 10 digits | 123456789
+Customer_altphonenumber | Yes | A valid phone number is 10 digits| 1234567899
+Customer_whatsapppnumber | Yes | A valid phone number is 10 digits | 123456789
+Customer_address | Yes | String - max length: 200 | 140, ABC Road
+Customer_landmark | Yes | String - max length: 200 | Some landmark
+Address_line2 | Yes | String - max length: 200 | more address
+Customer_areapincode | Yes | String - A valid pincode is 6 digit | 123456
+Customer_longitude | Yes | longitude | 77.37493
+Customer_latitude | Yes | latitude | 28.11456
+Customer_aadhar | No | Aadhaar number is a 12-digit | 123456123456
+Passport_number | No | valid passport number | 1234567b121
+Is_credit | No | boolean (if true it means PREPAID otherwise COD) | true
+Client_refid | No | String - max length: 20 | 12231
+Package_code | Yes | Package id with coma separated | ["0po9"]
+Coupon_applied | No | coupon code [If any] | 123
+Designation | Yes | String - max length: 10 | Mr
+D.O.B | Yes | Date YYYY-MM-DD | 1980-06-03
+Book_for | Yes | String - max length: 20 | Self
+Additional_member | No | array | []
+Pincode | Yes | String field | "123456"
