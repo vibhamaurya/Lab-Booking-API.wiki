@@ -80,7 +80,6 @@ This API endpoint returns the list of available time slot details in the parsed 
 |collection_date|Yes|YYYY-MM-DD|2022-07-20|-|   
 |customer_zone|Yes|zone_id|1|zone_id can be fetched from 'Get zone data from [latitude, longitude]' API endpoint details|   
 
-**Note:** use start_time and end_time if you are unsure of what to use from time_slots   
 
 #### Response:   
 - time_slots 
@@ -116,4 +115,83 @@ A successful response `200 OK` will look like:
     }
   ]
 }  
+```      
+
+**Note:** use start_time and end_time if you are unsure of what to use from time_slots.   
+
+#### Error    
+`400 Bad Request`   
+Case | Message |
+-- | ---- 
+The API Key is invalid and doesn't match | Invalid key, Please provide a valid key
+The customer_zone id doesn't match. | Please Provide a valid zone id
+The collection_date is the past date from the current date | Past date entered
+Collection_date is not in date format YYYY-MM-DD | Incorrect format. Should be YYYY-MM-DD   
+
+------------------------------  
+
+
+### $\textcolor{green}{\textsf{GET}}$  &nbsp;&nbsp;&nbsp;&nbsp;   Package data  
+
+Rest API endpoint: &nbsp;&nbsp; `{{host}}/api/v1/package/center-crmdata/   
+
+This API endpoint returns the package details list based on packages selected by the partner.   
+
+#### Request:  
+
+##### Query Params  
+**org_type** &nbsp;&nbsp; string &nbsp;&nbsp; $\textcolor{gray}{\textsf{homedex}}$     
+
+#### Response:   
+- name 
+- pacakge_id 
+- description
+- code
+- package_center_prices     
+
+A successful response `200 OK` will look like:   
+```json
+{
+  "links": {
+    "next": null,
+    "previous": null
+  },
+  "count": 2,
+  "page_size": 50,
+  "results": [
+    {
+      "id": 10591,
+      "slug": "medibuddy",
+      "name": "Medibuddy Package",
+      "description": "Medibuddy Package",
+      "details": "",
+      "recommended_gender": null,
+      "recommended_age": null,
+      "tat_time": null,
+      "is_premium": false,
+      "fasting_time": null,
+      "is_addon": false,
+      "code": "MI017",
+      "addon_price": null,
+      "tat_time_duration": "1 00:00:00",
+      "parameter": 1,
+      "package_center_prices": {
+        "package_price": 200,
+        "offer_price": 100,
+        "addon_price": null,
+        "tat_time": null
+      }
+    }
+  ]
+}
 ```
+
+**Note:** code parameter in results is used to create booking for a specific package.   
+
+#### Error    
+`400 Bad Request`   
+Case | Message |
+-- | ---- 
+The API Key is invalid and doesn't match | Invalid key, Please provide a valid key    
+
+------------------------
