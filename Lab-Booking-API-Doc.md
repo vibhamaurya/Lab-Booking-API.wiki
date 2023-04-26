@@ -89,3 +89,31 @@ This API endpoint returns the list of available time slot details in the parsed 
 - end_time
 - available_slots
 - maximum number of booking slots that are available in the zone and given time slot and date.   
+
+A successful response `200 OK` will look like:   
+```json
+{
+  "results": [
+    {
+      "id": 1,
+      "zone_data": {
+        "time_slots": [
+          {
+            "id": 9,
+            "start_time": "05:30:00",
+            "end_time": "06:00:00",
+            "available_slots": -2,
+            "maxbookingslot": 7,
+            "start_time_12hr": "05:30 AM",
+            "end_time_12hr": "06:00 AM",
+            "start_time1hr": [
+              "05:30:00"
+            ],
+            "end_time1hr": "06:00:00"
+          }
+        ]
+      }
+    }
+  ]
+}  
+```
