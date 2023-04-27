@@ -422,6 +422,28 @@ Address_line | This field may not be blank
 Address_line2 | This field may not be blank             
 Customer_landmark | This field may not be blank.             
 Coupon_applied | Incorrect type. Expected pk value.             
-Same day booking for the same mobile number | A booking is already done with this number for the same collection date.
+Same day booking for the same mobile number | A booking is already done with this number for the same collection date.    
+
+
+### $\textcolor{orange}{\textsf{POST}}$  &nbsp;&nbsp;&nbsp;&nbsp;   Adding family member using booking ID    
+
+Rest API endpoint: &nbsp;&nbsp; `{{host}}/api/v1/booking/open-additional_booking/17744/`   
+
+This API endpoint is used to add family members on the basis of booking id prior to assignment of a lab test and checked booking availability in the time slots. If a lab test is already assigned to the order id, other family members cannot be added via this method.      
+
+##### Query Params   
+
+Params | Required | Description | Example 
+---|---|---|---                       
+Designation | Yes | String - max length: 20 | Mr.                  
+Customer_name | Yes | String - max length: 200 | cust name                 
+Customer_gender | Yes | String - Valid Values - Male & Female | male                  
+Collection_slot | Yes | Integer- Enter Valid collection slot from Time slot based API | 22                  
+DOB | Yes | Date YYYY-MM-DD | 1999-01-01                  
+Packages | Yes | Package id with comma separated | ["MI017"]                  
+Passport_number | No | valid passport number | 123456d12345                  
+Customer_aadhar | No | Aadhaar number is a 12-digit | 123456123456                  
+Customer_age | No | Integer : Valid age | 30                  
+Client_refid_additional | No | String - max length: 20 | 12321   
 
 
