@@ -334,8 +334,10 @@ A post request for this API endpoint will look like this:
 ```
 
 
-#### Response: 
-A successful response `200 OK` will look like:  
+#### Response:
+ 
+A successful response `201 CREATED` will look like: 
+ 
 ```json
 {
   "pk": 9460,
@@ -535,6 +537,16 @@ A successful response `200 OK` will look like:
   "resampling_tubes": [],
   "resample_tube": []
 }
-```
+```    
+
+------------------------
+
+### $\textcolor{orange}{\textsf{PUT}}$  &nbsp;&nbsp;&nbsp;&nbsp;   Update a booking using booking ID    
+
+Rest API endpoint: &nbsp;&nbsp; `{{host}}/api/v1/booking/open-data/`   
+
+This API endpoint is used to create bookings.     
+
+##### Query Params  
 
 
