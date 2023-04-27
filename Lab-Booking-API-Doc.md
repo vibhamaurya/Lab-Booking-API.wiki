@@ -289,10 +289,12 @@ Additional_member | No | array | []
 Pincode | Yes | String field | "123456"   
 
 
-#### Request:
+#### Request:   
+
 A post request for this API endpoint will look like this:   
+   
 ```json
---data-raw '{
+{
     "booking_date": "2023-07-6",
     "collection_date": "2023-06-12",
     "collection_slot": 5,
@@ -328,7 +330,7 @@ A post request for this API endpoint will look like this:
         }
     ]
 
-}'
+}
 ```
 
 
@@ -399,5 +401,27 @@ A successful response `200 OK` will look like:
   "passport_number": "",
   "coupon_applied": 291
 }
-```
+```    
+
+#### Error   
+ 
+`400 Bad Request`    
+
+Case | Message    
+---|---
+The API Key is invalid and doesn't match | Invalid key. Please provide a valid key.           
+Collection_date is the past date from the current date | Past date entered.  
+Collection_date format error | Use this format: YYYY-MM-DD           
+Customer_email id is blank or not a valid email format | Please enter a valid email address             
+Customer_name is blank | Please enter customer name             
+Customer_age is blank | Please enter age             
+DOB is blank | Please enter valid DOB 
+DOB format error | Use this format: YYYY-MM-DD
+Collection_slot | This field cannot be null. Incorrect type.             
+Address_line | This field may not be blank             
+Address_line2 | This field may not be blank             
+Customer_landmark | This field may not be blank.             
+Coupon_applied | Incorrect type. Expected pk value.             
+Same day booking for the same mobile number | A booking is already done with this number for the same collection date.
+
 
