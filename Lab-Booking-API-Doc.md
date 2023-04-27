@@ -378,9 +378,9 @@ A successful response `201 CREATED` will look like:
     "total_price_package": 3198,
     "counpon_discount": 150,
     "final_total_price": 3048,
-    "phlebo_cost": 0
+    "lab_cost": 0
   },
-  "phlebo": {},
+  "lab": {},
   "booking_status": "pending",
   "pickup_date": null,
   "pickup_time": null,
@@ -507,12 +507,12 @@ A successful response `200 OK` will look like:
   "customer_age": 23,
   "customer_gender": "male",
   "customer_aadhar": "123456123456",
-  "phlebo_verification_remark": null,
+  "lab_verification_remark": null,
   "pickup_status": "pending",
   "pickup_date": null,
   "pickup_time": null,
-  "phlebo_incentive": null,
-  "phlebo_convenience": null,
+  "lab_incentive": null,
+  "lab_convenience": null,
   "report_status": "none",
   "customer_longitude": null,
   "customer_latitude": null,
@@ -545,8 +545,33 @@ A successful response `200 OK` will look like:
 
 Rest API endpoint: &nbsp;&nbsp; `{{host}}/api/v1/booking/open-data/`   
 
-This API endpoint is used to create bookings.     
+Use this API endpoint to update booking data before the lab is assigned. if the lab is already assigned the booking order you cannot update any records.     
 
-##### Query Params  
+##### Query Params    
+
+Params | Required | Description | Example    
+---|---|---|---                    
+Collection_date | No | if booking_status is rescheduled then it is mandatory. Date format YYYY-MM-DD and do not enter past date from current date | 2022-02-07                  
+Collection_slot | No | if booking_status is rescheduled then it is mandatory. Enter Valid collection slot from Time slot based API | 4                  
+Customer_name | No | String - max length: 200 | cust name                  
+Customer_age | No | Integer : Valid age | 30                  
+Customer_gender | No | String - Valid Values - Male & Female | Male                  
+Customer_email | No | Valid Email id | test@test.com          
+Customer_phonenumber | No | A valid phone number is 10 digit | 123456789                  
+Customer_altphonenumber | No | A valid phone number is 10 digit | 123456789                  
+Customer_whatsapppnumber | No | A valid phone number is 10 digit | 123456789                  
+Customer_address | No | String - max length: 200 | cust add                 
+Customer_landmark | No | String - max length: 200 | landmark                  
+Address_line2 | No | String - max length: 200 | add2                  
+Customer_areapincode | No | String - A valid pincode is 6 digit | 123456                  
+Customer_longitude | No | longitude | 77.37493                  
+Customer_aadhar | No | Aadhaar number is a 12-digit | 123456123456                  
+Passport_number | No | Valid passport number | 123456x121                  
+Is_credit | No | boolean (if true it means Prepaid otherwise COD) | true                  
+Client_refid | No | String - max length: 20 | 123456                  
+Package_code | No | Package id with comma separated | ["MI017"]                  
+Designation | No | String - max length: 10 | Mr                  
+Booking_status | No | String - max length: 20 | cancelled, rescheduled
+ 
 
 
