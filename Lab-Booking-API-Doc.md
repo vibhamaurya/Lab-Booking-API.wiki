@@ -444,6 +444,97 @@ Packages | Yes | Package id with comma separated | ["MI017"]
 Passport_number | No | valid passport number | 123456d12345                  
 Customer_aadhar | No | Aadhaar number is a 12-digit | 123456123456                  
 Customer_age | No | Integer : Valid age | 30                  
-Client_refid_additional | No | String - max length: 20 | 12321   
+Client_refid_additional | No | String - max length: 20 | 12321      
+
+
+#### Request:   
+
+A post request for this API endpoint will look like this:   
+   
+```json
+{
+    "customer_aadhar": "122456123456",
+    "customer_age": "23",
+    "customer_gender": "male",
+    "customer_name": "cust name",
+    "designation":"Mr.",
+    "collection_slot": 2,
+    "dob": "2021-12-14",
+    "client_refid_additional" : "",
+    "package_code": ["0po9"],
+    "passport_number":"123ed3"
+}
+```
+
+#### Response: 
+
+A successful response `200 OK` will look like:  
+
+```json
+{
+  "id": 1558,
+  "packages": [
+    {
+      "id": 12410,
+      "name": "Covid Recovery Package",
+      "code": "RAD001",
+      "discount": 67,
+      "package_price": 4889,
+      "offer_price": 1599,
+      "addon_price": null,
+      "packagetube": [],
+      "tat_time": "24 HOURS",
+      "package_city_prices": null,
+      "is_addon": false,
+      "description": "Covid IgG Antibody, CBC (24), LFT (12), KFT (10), CRP, Vitamin D, Urine R/M (21)",
+      "tat_time_duration": "2 00:00:00",
+      "package_center_prices": null,
+      "package_center_address_prices": null
+    }
+  ],
+  "collection_slot": {
+    "id": 22,
+    "slot": "04:30:00-05:00:00"
+  },
+  "gene_info": null,
+  "created_at": "2022-02-08T00:10:15.349496+05:30",
+  "updated_at": "2022-02-08T00:10:16.621422+05:30",
+  "designation": null,
+  "booking_status": "pending",
+  "customer_name": "cust name",
+  "customer_age": 23,
+  "customer_gender": "male",
+  "customer_aadhar": "123456123456",
+  "phlebo_verification_remark": null,
+  "pickup_status": "pending",
+  "pickup_date": null,
+  "pickup_time": null,
+  "phlebo_incentive": null,
+  "phlebo_convenience": null,
+  "report_status": "none",
+  "customer_longitude": null,
+  "customer_latitude": null,
+  "bill_id": null,
+  "patientId": null,
+  "is_active": true,
+  "is_rescheduled": false,
+  "is_sample_registration": false,
+  "is_report_sms_send": false,
+  "is_sync": false,
+  "report_verification_status": "pending",
+  "hold_booking_remarks": "none",
+  "dob": "2021-12-14",
+  "passport_number": null,
+  "user_detailsid": null,
+  "addon_required": false,
+  "alloted_time": null,
+  "remarks": null,
+  "additional_collection_slot": null,
+  "qrcode": [],
+  "booking_report": [],
+  "resampling_tubes": [],
+  "resample_tube": []
+}
+```
 
 
