@@ -245,7 +245,7 @@ A successful response `200 OK` will look like:
 #### Error    
 `400 Bad Request`   
 Case | Message |
--- | ---- 
+--- | ---- 
 The API Key is invalid and doesn't match | Invalid key, Please provide a valid key    
 
 ------------------------
@@ -286,4 +286,118 @@ Designation | Yes | String - max length: 10 | Mr
 D.O.B | Yes | Date YYYY-MM-DD | 1980-06-03
 Book_for | Yes | String - max length: 20 | Self
 Additional_member | No | array | []
-Pincode | Yes | String field | "123456"
+Pincode | Yes | String field | "123456"   
+
+
+#### Request:
+A post request for this API endpoint will look like this:   
+```json
+--data-raw '{
+    "booking_date": "2023-07-6",
+    "collection_date": "2023-06-12",
+    "collection_slot": 5,
+    "customer_name": "cust name",
+    "customer_age": 23,
+    "customer_gender": "male",
+    "customer_email": "test@test.com",
+    "customer_phonenumber": "123456789",
+    "customer_altphonenumber": "123456789",
+    "customer_whatsapppnumber": "123456789",
+    "customer_address": "cust add",
+    "address_line2":"add 2",
+    "customer_landmark": "cust landmark",
+    "pincode": "50110",
+    "customer_longitude": 77.37493,
+    "customer_latitude": 28.627941,
+    "customer_aadhar": "123456123456",
+    "passport_number": "",
+    "is_credit": true,
+    "client_refid":"",
+    "package_code": ["PL98"],
+    "coupon_applied": 291,
+    "designation": "Mr",
+    "dob": "1999-01-01",
+    "book_for": "self",
+    "additional_member": [
+              {
+         "customerDesignation":"Mr",
+         "customerName":"cust name",
+         "customerAge":"23",
+         "customerGender":"male",
+         "customerPackage":["PL98"]
+        }
+    ]
+
+}'
+```
+
+
+#### Response: 
+A successful response `200 OK` will look like:  
+```json
+{
+  "pk": 9460,
+  "booking_id": 9460,
+  "booking_date": "2022-02-07",
+  "collection_date": "2022-02-08",
+  "collection_slot": 4,
+  "customer_name": "cust",
+  "customer_age": 23,
+  "customer_gender": "male",
+  "customer_email": "test@test.com",
+  "customer_phonenumber": "123456789",
+  "customer_altphonenumber": "123456789",
+  "customer_whatsapppnumber": "123456789",
+  "customer_aadhar": "123456123456",
+  "customer_address": "cust add",
+  "customer_landmark": "cust landmark",
+  "customer_areapincode": 23,
+  "is_credit": true,
+  "packages": [
+    {
+      "id": 12410,
+      "name": "Covid Recovery Package",
+      "code": "RAD001",
+      "discount": 67,
+      "package_price": 4889,
+      "offer_price": 1599,
+      "addon_price": null,
+      "packagetube": [],
+      "tat_time": "24 HOURS",
+      "package_city_prices": null,
+      "is_addon": false,
+      "description": "Covid IgG Antibody, CBC (24), LFT (12), KFT (10), CRP, Vitamin D, Urine R/M (21)",
+      "tat_time_duration": "2 00:00:00"
+    }
+  ],
+  "discounted_price": {
+    "total_price_package": 3198,
+    "counpon_discount": 150,
+    "final_total_price": 3048,
+    "phlebo_cost": 0
+  },
+  "phlebo": {},
+  "booking_status": "pending",
+  "pickup_date": null,
+  "pickup_time": null,
+  "pickup_receive_amount": null,
+  "payment_source": null,
+  "created_at": "2022-02-07T21:30:14.662072+05:30",
+  "booking_source": 75,
+  "pickup_status": "pending",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "additional_members": [
+    {}],
+ "report": null,
+  "report_status": "none",
+  "slot_time": {
+    "id": 4,
+    "slot": "10:00:00-10:30:00"
+  },
+  "dob": "1999-01-01",
+  "passport_number": "",
+  "coupon_applied": 291
+}
+```
+
