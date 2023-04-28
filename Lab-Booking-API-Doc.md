@@ -1,4 +1,5 @@
-This is a sample document of an original API.   
+## Introduction
+This is a sample document of an original API developed for online lab bookings for sample collection, pick-up and report delivery. It is a REST-based API and utilizes standard HTTP response codes and authentication. It also delivers results in JSON format.   
 
 ## Authorization &nbsp;&nbsp;&nbsp;&nbsp; $\textcolor{grey}{\textsf{API Key}}$   
 * **key**: &nbsp;&nbsp;&nbsp;&nbsp; key
