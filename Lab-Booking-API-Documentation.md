@@ -1,11 +1,15 @@
 ## Introduction
 This document is an example of an original API developed for online lab bookings for sample collection, pick-up, and report delivery. The API is REST-based and utilizes standard HTTP response codes and authentication. It also delivers results in JSON format.
 
-## Authorization &nbsp;&nbsp;&nbsp;&nbsp; $\textcolor{grey}{\textsf{API Key}}$   
+## Authorization    
+The API uses HTTP Basic Auth for authentication. The user must provide an API key as the basic auth username value. Use HTTPS to send all API requests. Calls made over plain HTTP or without proper authentication will fail. 
 * **key**: &nbsp;&nbsp;&nbsp;&nbsp; key
 * **value**: &nbsp;&nbsp;&nbsp;&nbsp; \<value>  
 ------------------------------  
 
+## Core Features
+
+The API provides the following features 
 ### $\textcolor{green}{\textsf{GET}}$  &nbsp;&nbsp;&nbsp;&nbsp;   Get zone data from [latitude, longitude]     
 
 Rest API endpoint: &nbsp;&nbsp; `{{host}}/api/test/v2/get-zone/?latitude=29&longitude=56`    
