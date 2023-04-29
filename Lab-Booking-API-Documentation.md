@@ -1,5 +1,5 @@
 ## Introduction
-This document is an example of an original API developed for online lab bookings for sample collection, pick-up, and report delivery. The API is REST-based and utilizes standard HTTP response codes and authentication. It also delivers results in JSON format.
+This document is an example of an API developed for online lab bookings for the patient's sample collection, pick-up, and report delivery. It is a REST-based API and utilizes standard HTTP response codes and authentication. The API has several endpoints to store and retrieve a patient's medical-tests data in JSON format.
 
 ## Authorization    
 The API uses HTTP Basic Auth for authentication. The user must provide an API key as the basic auth username value. Use HTTPS to send all API requests. Calls made over plain HTTP or without proper authentication will fail. 
@@ -9,12 +9,13 @@ The API uses HTTP Basic Auth for authentication. The user must provide an API ke
 
 ## Core Features
 
-The API provides the following features 
+The API has the following features:
+ 
 ### $\textcolor{green}{\textsf{GET}}$  &nbsp;&nbsp;&nbsp;&nbsp;   Get zone data from [latitude, longitude]     
 
 Rest API endpoint: &nbsp;&nbsp; `{{host}}/api/test/v2/get-zone/?latitude=29&longitude=56`    
 
-Get zone id from longitude and latitude. Returns zone id if the address is represented by Latitude Longitude.    
+A zone_id represents a customer zone where lab test facilities are available for patients. This API endpoint returns the zone_id for the given longitude and latitude if the area falls under the coverage of the lab.  
 
 #### Request:  
 
@@ -59,13 +60,13 @@ A successful response `200 OK` will look like:
     }
 ```      
 
-**Note**: Zone_id is used to get the collection time slot details in **Time slot based on collection date**. 
+**Note**: The zone_id is used in the **Time slot based on collection date and customer zone** endpoint to get the collection time slot details.
 
 #### Error   
    
-If the address falls outside the geography, it will return the following error:   
+If the address falls outside the coverage area, it will return the following error:   
    
-**error**: &nbsp;&nbsp; Area is not under geofencing   
+**error**: &nbsp;&nbsp; Area is not under geofencing.   
 
 ------------------------------  
 
@@ -74,7 +75,7 @@ If the address falls outside the geography, it will return the following error:
 
 Rest API endpoint: &nbsp;&nbsp; `{{host}}/api/v1/booking/center_booking_slot_collection_date/?collection_date=2022-07-20&customer_zone=1`   
 
-This API endpoint returns the list of available time slot details in the parsed zone id and date of collection of samples.   
+This API endpoint returns a list of available time slot details for sample collection for the provided zone_id and date.   
 
 #### Request:  
 
@@ -122,7 +123,7 @@ A successful response `200 OK` will look like:
 }  
 ```      
 
-**Note:** use start_time and end_time if you are unsure of what to use from time_slots.   
+**Note:** Use start_time and end_time if you are unsure of what to use from time_slots.   
 
 #### Error    
 `400 Bad Request`   
