@@ -63,8 +63,10 @@ A successful response `200 OK` will look like:
 **Note**: The zone_id is used in the **Time slot based on collection date and customer zone** endpoint to get the collection time slot details.
  
 
-#### Error    
+#### Error   
+ 
 `400 Bad Request`   
+
 Case | Message |
 -- | ---- 
 The address falls outside the coverage area | Area is not under geofencing 
