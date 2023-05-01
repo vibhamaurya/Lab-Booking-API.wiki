@@ -17,7 +17,7 @@ Rest API endpoint: &nbsp;&nbsp; `{{host}}/api/test/v2/get-zone/?latitude=29&long
 
 A zone_id represents a customer zone where lab test facilities are available for patients. This API endpoint returns the zone_id for the given longitude and latitude if the area falls under the coverage of the lab.  
 
-#### Request:  
+#### Request 
 
 ##### Query Params    
 |Params|Mandatory|Format/Type|Example|Remark|   
@@ -26,7 +26,7 @@ A zone_id represents a customer zone where lab test facilities are available for
 |latitude|Yes|-|29|-|   
 |key|Yes|-|key|-|  
 
-#### Response:   
+#### Response 
 A successful response `200 OK` will look like:   
 ```json  
 {
@@ -61,12 +61,7 @@ A successful response `200 OK` will look like:
 ```      
 
 **Note**: The zone_id is used in the **Time slot based on collection date and customer zone** endpoint to get the collection time slot details.
-
-#### Error   
-   
-If , it will return the following error:   
-   
-**error**: &nbsp;&nbsp; .  
+ 
 
 #### Error    
 `400 Bad Request`   
@@ -83,7 +78,7 @@ Rest API endpoint: &nbsp;&nbsp; `{{host}}/api/v1/booking/center_booking_slot_col
 
 This API endpoint returns a list of available time slot details for sample collection for the provided zone_id and date.   
 
-#### Request:  
+#### Request  
 
 ##### Query Params    
   
@@ -93,13 +88,16 @@ This API endpoint returns a list of available time slot details for sample colle
 |customer_zone|Yes|zone_id|1|zone_id can be fetched from 'Get zone data from [latitude, longitude]' API endpoint details|   
 
 
-#### Response:   
+#### Response
+  
+The following information will be returned:
+
 - time_slots 
 - slots_id 
 - start_time
 - end_time
 - available_slots
-- maximum number of booking slots that are available in the zone and given time slot and date.   
+- maximum number of booking slots available in the given zone, time slot, and date.   
 
 A successful response `200 OK` will look like:   
 ```json
@@ -147,14 +145,20 @@ Collection_date is not in date format YYYY-MM-DD | Incorrect format. Should be Y
 
 Rest API endpoint: &nbsp;&nbsp; `{{host}}/api/v1/package/center-crmdata/`   
 
-This API endpoint returns the package details list based on packages selected by the partner.   
+This API endpoint returns the package details list based on the packages selected by the partner.   
 
-#### Request:  
+#### Request  
 
-##### Query Params  
-**org_type** &nbsp;&nbsp; string &nbsp;&nbsp; $\textcolor{gray}{\textsf{homedex}}$     
+##### Query Params   
+
+|Params|Mandatory|Format/Type|Example|Remark|   
+---|---|---|---|---   
+|org_type|-|string|homedex|-|  
 
 #### Response:   
+
+The following information will be returned:
+   
 - name 
 - pacakge_id 
 - description
