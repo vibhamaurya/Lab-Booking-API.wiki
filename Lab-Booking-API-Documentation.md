@@ -64,9 +64,15 @@ A successful response `200 OK` will look like:
 
 #### Error   
    
-If the address falls outside the coverage area, it will return the following error:   
+If , it will return the following error:   
    
-**error**: &nbsp;&nbsp; Area is not under geofencing.   
+**error**: &nbsp;&nbsp; .  
+
+#### Error    
+`400 Bad Request`   
+Case | Message |
+-- | ---- 
+The address falls outside the coverage area | Area is not under geofencing 
 
 ------------------------------  
 
