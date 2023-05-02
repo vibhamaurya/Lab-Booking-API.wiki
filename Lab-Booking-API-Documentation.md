@@ -606,7 +606,7 @@ A post request for this API endpoint will look like:
     "collection_slot": "2",
     "booking_status": "rescheduled"
 }
-,,,
+```
 
 
 #### Response
