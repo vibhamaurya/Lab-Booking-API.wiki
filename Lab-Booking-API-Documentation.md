@@ -11,13 +11,13 @@ The API uses HTTP Basic Auth for authentication. The user must provide an API ke
 
 The API has the following features:
  
-### $\textcolor{green}{\textsf{GET}}$  &nbsp;&nbsp;&nbsp;&nbsp;   Get zone data from [latitude, longitude]     
+### $\textcolor{green}{\textsf{GET}}$  &nbsp;&nbsp;&nbsp;&nbsp;   Zone data     
 
 Rest API endpoint: &nbsp;&nbsp; `{{host}}/api/test/v2/get-zone/?latitude=29&longitude=56`    
 
 A zone_id represents a customer zone where lab test facilities are available for patients. This API endpoint returns the zone_id for the given longitude and latitude if the area falls under the coverage of the lab.  
 
-#### Request 
+#### Request
 
 ##### Query Params    
 |Params|Required|Format/Type|Example|Remark|   
@@ -74,11 +74,11 @@ The address falls outside the coverage area | Area is not under geofencing
 ------------------------------  
 
 
-### $\textcolor{green}{\textsf{GET}}$  &nbsp;&nbsp;&nbsp;&nbsp;   Time slot based on collection date and customer zone  
+### $\textcolor{green}{\textsf{GET}}$  &nbsp;&nbsp;&nbsp;&nbsp;   Time slot details 
 
 Rest API endpoint: &nbsp;&nbsp; `{{host}}/api/v1/booking/center_booking_slot_collection_date/?collection_date=2022-07-20&customer_zone=1`   
 
-This API endpoint returns a list of available time slot details for sample collection for the provided zone_id and date.   
+This API endpoint returns a list of available time slot details for the provided zone_id and collection date for sample collection.   
 
 #### Request  
 
@@ -87,7 +87,7 @@ This API endpoint returns a list of available time slot details for sample colle
 |Params|Required|Format/Type|Example|Remark|   
 ---|---|---|---|---   
 |collection_date|Yes|YYYY-MM-DD|2022-07-20|-|   
-|customer_zone|Yes|zone_id|1|zone_id can be fetched from 'Get zone data from [latitude, longitude]' API endpoint details|   
+|customer_zone|Yes|zone_id|1|zone_id can be fetched from 'Get zone data' API endpoint|   
 
 
 #### Response
@@ -489,7 +489,7 @@ A post request for this API endpoint will look like:
 }
 ```
 
-#### Response: 
+#### Response 
 
 A successful response `200 OK` will look like:  
 
@@ -566,7 +566,9 @@ A successful response `200 OK` will look like:
 
 Rest API endpoint: &nbsp;&nbsp; `{{host}}/api/v1/booking/open-data/`   
 
-This API endpoint is used to update booking data before the lab is assigned. If the lab is already assigned, you cannot update any records.     
+This API endpoint is used to update booking data before the lab is assigned. If the lab is already assigned, you cannot update any records.    
+
+#### Request  
 
 ##### Query Params    
 
@@ -593,6 +595,22 @@ Client_refid | No | String | 123456 | max length: 20
 Package_code | No | String | ["MI017"] | Comma package ids                  
 Designation | No | String | Mr | Max length: 10                  
 Booking_status | No | String | cancelled, rescheduled | max length: 20
- 
+
+
+A post request for this API endpoint will look like:  
+
+```json
+{
+    "booking_date": "2022-07-08",
+    "collection_date": "2022-07-09",
+    "collection_slot": "2",
+    "booking_status": "rescheduled"
+}
+,,,
+
+
+#### Response
+
+This API endpoint does not return any response body. 
 
 
