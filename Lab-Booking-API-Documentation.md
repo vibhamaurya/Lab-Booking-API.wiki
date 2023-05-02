@@ -99,7 +99,7 @@ The following information will be returned:
 - start_time
 - end_time
 - available_slots
-- maximum number of booking slots available in the given zone, time slot, and date.   
+- maximum number of booking slots available in the given zone, time slot, and date   
 
 A successful response `200 OK` will look like:   
 ```json
@@ -204,13 +204,13 @@ A successful response `200 OK` will look like:
 }
 ```
 
-**Note:** code parameter in results is used to create booking for a specific package.   
+**Note:** Code parameter in results is used to create booking for a specific package.   
 
 #### Error    
 `400 Bad Request`   
 Case | Message |
 -- | ---- 
-The API Key is invalid and doesn't match | Invalid key, Please provide a valid key    
+The API Key is invalid and doesn't match | Invalid key, please provide a valid key    
 
 ------------------------
 
@@ -221,7 +221,10 @@ Rest API endpoint: &nbsp;&nbsp; `{{host}}/api/v1/coupon/center/partner-data/`
 This REST API endpoint is used to fetch coupon details using coupon code.
    
 
-#### Response:   
+#### Response
+
+The following information will be returned:
+   
 - coupon_id 
 - name 
 - code
@@ -241,8 +244,8 @@ A successful response `200 OK` will look like:
   "results": [
     {
       "coupon_id": "374",
-      "name": "MEDDIBUDDY10",
-      "code": "MEDDIBUDDY10",
+      "name": "medbud",
+      "code": "medbud",
       "minimum_price": 500,
       "discount": 10,
       "usergroup": [],
@@ -258,13 +261,13 @@ A successful response `200 OK` will look like:
 }
 ```
 
-**Note:** coupon_id is used to apply a discount on the total amount. It is used for "create booking" REST API endpoint.   
+**Note:** Coupon_id is used to apply a discount on the total amount. It is used for "create booking" REST API endpoint.   
 
 #### Error    
 `400 Bad Request`   
 Case | Message |
 --- | ---- 
-The API Key is invalid and doesn't match | Invalid key, Please provide a valid key    
+The API Key is invalid and doesn't match | Invalid key, please provide a valid key    
 
 ------------------------
 
@@ -276,35 +279,42 @@ This API endpoint is used to create bookings.
 
 ##### Query Params  
 
-Params | Required | Description | Example
+##### Query Params    
+  
+|Params|Mandatory|Format/Type|Example|Remark|   
+---|---|---|---|---   
+|collection_date|Yes|YYYY-MM-DD|2022-07-20|-|   
+|customer_zone|Yes|zone_id|1|zone_id can be fetched from 'Get zone data from [latitude, longitude]' API endpoint details|  
+
+Params | Mandatory | Format/Type| Example | Description
 ---|---|---|---
-Booking_date | Yes | Date YYYY-MM-DD format and not enter past date from current date | 2022-02-07
-Collection_date | Yes | Date YYYY-MM-DD format and not enter past date from current date | 2022-02-07
-Collection_slot | Yes | Integer- Enter Valid collection slot from Time slot based API | 4
-Customer_name | Yes | String - max length: 200 | some name
-Customer_age | Yes | Integer : Valid age | 30
-Customer_gender | Yes | String - Valid Values - Male and Female | Male
-Customer_email | Yes | Valid Email id | test@test.com
-Customer_phonenumber | Yes | A valid phone number is 10 digits | 123456789
-Customer_altphonenumber | Yes | A valid phone number is 10 digits| 1234567899
-Customer_whatsapppnumber | Yes | A valid phone number is 10 digits | 123456789
-Customer_address | Yes | String - max length: 200 | 140, ABC Road
-Customer_landmark | Yes | String - max length: 200 | Some landmark
-Address_line2 | Yes | String - max length: 200 | more address
-Customer_areapincode | Yes | String - A valid pincode is 6 digit | 123456
+Booking_date | Yes | Date YYYY-MM-DD | 2022-02-07 | Do not enter a past date
+Collection_date | Yes | Date YYYY-MM-DD | 2022-02-07 | Do not enter a past date
+Collection_slot | Yes | Integer | 4 | Enter a valid collection slot from time slots list
+Customer_name | Yes | String | some name | Max length: 200 
+Customer_age | Yes | Integer | 30 | Valid age 
+Customer_gender | Yes | String | Male | Valid Values - Male and Female
+Customer_email | Yes | - | test@test.com | Valid Email id 
+Customer_phonenumber | Yes | - | 1234567890 | A valid phone number has 10 digits
+Customer_altphonenumber | Yes | - | 1234567899 | A valid phone number has 10 digits
+Customer_whatsapppnumber | Yes | - | 1234567890 | A valid phone number has 10 digits
+Customer_address | Yes | String | 140, ABC Road | max length: 200
+Customer_landmark | Yes | String | Some landmark | max length: 200
+Address_line2 | Yes | String | more address | max length: 200
+Customer_areapincode | Yes | String | 123456 | A valid pincode has 6 digits
 Customer_longitude | Yes | longitude | 77.37493
 Customer_latitude | Yes | latitude | 28.11456
-Customer_aadhar | No | Aadhaar number is a 12-digit | 123456123456
-Passport_number | No | valid passport number | 1234567b121
-Is_credit | No | boolean (if true it means PREPAID otherwise COD) | true
-Client_refid | No | String - max length: 20 | 12231
-Package_code | Yes | Package id with coma separated | ["0po9"]
-Coupon_applied | No | coupon code [If any] | 123
-Designation | Yes | String - max length: 10 | Mr
-D.O.B | Yes | Date YYYY-MM-DD | 1980-06-03
-Book_for | Yes | String - max length: 20 | Self
-Additional_member | No | array | []
-Pincode | Yes | String field | "123456"   
+Customer_aadhar | No | - | 123456123456 | Aadhaar is a 12-digit number
+Passport_number | No | - | 1234567b121 | Valid passport number
+Is_credit | No | Boolean | true | True equals PREPAID, otherwise COD)
+Client_refid | No | String | 12231 | max length: 20
+Package_code | Yes | - | ["0po9"] | Package id with coma separated
+Coupon_applied | No | - | 123 | coupon code [If any]
+Designation | Yes | String | Mr | max length: 10
+D.O.B | Yes | Date YYYY-MM-DD | 1980-06-03 | -
+Book_for | Yes | String | Self | max length: 20
+Additional_member | No | array | [] | -
+Pincode | Yes | String | 123456 | -   
 
 
 #### Request:   
