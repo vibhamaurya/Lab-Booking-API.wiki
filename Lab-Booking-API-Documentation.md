@@ -20,7 +20,7 @@ A zone_id represents a customer zone where lab test facilities are available for
 #### Request 
 
 ##### Query Params    
-|Params|Mandatory|Format/Type|Example|Remark|   
+|Params|Required|Format/Type|Example|Remark|   
 ---|---|---|---|---  
 |longitude|Yes|-|56|-|  
 |latitude|Yes|-|29|-|   
@@ -84,7 +84,7 @@ This API endpoint returns a list of available time slot details for sample colle
 
 ##### Query Params    
   
-|Params|Mandatory|Format/Type|Example|Remark|   
+|Params|Required|Format/Type|Example|Remark|   
 ---|---|---|---|---   
 |collection_date|Yes|YYYY-MM-DD|2022-07-20|-|   
 |customer_zone|Yes|zone_id|1|zone_id can be fetched from 'Get zone data from [latitude, longitude]' API endpoint details|   
@@ -153,11 +153,11 @@ This API endpoint returns the package details list based on the packages selecte
 
 ##### Query Params   
 
-|Params|Mandatory|Format/Type|Example|Remark|   
+|Params|Required|Format/Type|Example|Remark|   
 ---|---|---|---|---   
 |org_type|-|string|homedex|-|  
 
-#### Response:   
+#### Response   
 
 The following information will be returned:
    
@@ -179,9 +179,9 @@ A successful response `200 OK` will look like:
   "results": [
     {
       "id": 10591,
-      "slug": "medibuddy",
-      "name": "Medibuddy Package",
-      "description": "Medibuddy Package",
+      "slug": "medbud",
+      "name": "medbud Package",
+      "description": "medbud Package",
       "details": "",
       "recommended_gender": null,
       "recommended_age": null,
@@ -261,7 +261,7 @@ A successful response `200 OK` will look like:
 }
 ```
 
-**Note:** Coupon_id is used to apply a discount on the total amount. It is used for "create booking" REST API endpoint.   
+**Note:** Coupon_id is used to apply a discount on the total amount. It is used in the "create booking" REST API endpoint.   
 
 #### Error    
 `400 Bad Request`   
@@ -279,47 +279,40 @@ This API endpoint is used to create bookings.
 
 ##### Query Params  
 
-##### Query Params    
-  
-|Params|Mandatory|Format/Type|Example|Remark|   
----|---|---|---|---   
-|collection_date|Yes|YYYY-MM-DD|2022-07-20|-|   
-|customer_zone|Yes|zone_id|1|zone_id can be fetched from 'Get zone data from [latitude, longitude]' API endpoint details|  
-
-Params | Mandatory | Format/Type| Example | Description
----|---|---|---
+Params | Required | Format/Type| Example | Description
+---|---|---|---|---
 Booking_date | Yes | Date YYYY-MM-DD | 2022-02-07 | Do not enter a past date
 Collection_date | Yes | Date YYYY-MM-DD | 2022-02-07 | Do not enter a past date
 Collection_slot | Yes | Integer | 4 | Enter a valid collection slot from time slots list
 Customer_name | Yes | String | some name | Max length: 200 
 Customer_age | Yes | Integer | 30 | Valid age 
 Customer_gender | Yes | String | Male | Valid Values - Male and Female
-Customer_email | Yes | - | test@test.com | Valid Email id 
-Customer_phonenumber | Yes | - | 1234567890 | A valid phone number has 10 digits
-Customer_altphonenumber | Yes | - | 1234567899 | A valid phone number has 10 digits
-Customer_whatsapppnumber | Yes | - | 1234567890 | A valid phone number has 10 digits
+Customer_email | Yes | String | test@test.com | Valid Email id 
+Customer_phonenumber | Yes | Integer | 1234567890 | A valid phone number has 10 digits
+Customer_altphonenumber | Yes | Integer | 1234567899 | A valid phone number has 10 digits
+Customer_whatsapppnumber | Yes | Integer | 1234567890 | A valid phone number has 10 digits
 Customer_address | Yes | String | 140, ABC Road | max length: 200
 Customer_landmark | Yes | String | Some landmark | max length: 200
 Address_line2 | Yes | String | more address | max length: 200
 Customer_areapincode | Yes | String | 123456 | A valid pincode has 6 digits
 Customer_longitude | Yes | longitude | 77.37493
 Customer_latitude | Yes | latitude | 28.11456
-Customer_aadhar | No | - | 123456123456 | Aadhaar is a 12-digit number
-Passport_number | No | - | 1234567b121 | Valid passport number
+Customer_aadhar | No | Integer | 123456123456 | Aadhaar is a 12-digit number
+Passport_number | No | String | 1234567b121 | Valid passport number
 Is_credit | No | Boolean | true | True equals PREPAID, otherwise COD)
 Client_refid | No | String | 12231 | max length: 20
-Package_code | Yes | - | ["0po9"] | Package id with coma separated
-Coupon_applied | No | - | 123 | coupon code [If any]
-Designation | Yes | String | Mr | max length: 10
+Package_code | Yes | String | ["0po9"] | Comma separated Package ids
+Coupon_applied | No | String | 123 | Coupon code [If any]
+Designation | Yes | String | Mr | Max length: 10
 D.O.B | Yes | Date YYYY-MM-DD | 1980-06-03 | -
-Book_for | Yes | String | Self | max length: 20
+Book_for | Yes | String | Self | Max length: 20
 Additional_member | No | array | [] | -
 Pincode | Yes | String | 123456 | -   
 
 
-#### Request:   
+#### Request   
 
-A post request for this API endpoint will look like this:   
+A post request for this API endpoint will look like   
    
 ```json
 {
@@ -362,7 +355,7 @@ A post request for this API endpoint will look like this:
 ```
 
 
-#### Response:
+#### Response
  
 A successful response `201 CREATED` will look like: 
  
@@ -459,27 +452,27 @@ Same day booking for the same mobile number | A booking is already done with thi
 
 Rest API endpoint: &nbsp;&nbsp; `{{host}}/api/v1/booking/open-additional_booking/17744/`   
 
-This API endpoint is used to add family members on the basis of booking id prior to assignment of a lab test and checked booking availability in the time slots. If a lab test is already assigned to the order id, other family members cannot be added via this method.      
+This API endpoint is used to add family members on the basis of booking id prior to the assignment of a lab test and booking availability status in the time slots. If a lab test is already assigned to the order id, other family members cannot be added via this method.      
 
 ##### Query Params   
 
-Params | Required | Description | Example 
----|---|---|---                       
-Designation | Yes | String - max length: 20 | Mr.                  
-Customer_name | Yes | String - max length: 200 | cust name                 
-Customer_gender | Yes | String - Valid Values - Male & Female | male                  
-Collection_slot | Yes | Integer- Enter Valid collection slot from Time slot based API | 22                  
-DOB | Yes | Date YYYY-MM-DD | 1999-01-01                  
-Packages | Yes | Package id with comma separated | ["MI017"]                  
-Passport_number | No | valid passport number | 123456d12345                  
-Customer_aadhar | No | Aadhaar number is a 12-digit | 123456123456                  
-Customer_age | No | Integer : Valid age | 30                  
-Client_refid_additional | No | String - max length: 20 | 12321      
+Params | Required | Format/Type | Example | Remark 
+---|---|---|---|---                      
+Designation | Yes | String | Mr | max length: 20                  
+Customer_name | Yes | String | cust name | max length: 200                 
+Customer_gender | Yes | String | male | Valid values - Male & Female                  
+Collection_slot | Yes | Integer | 22 | Enter valid collection slot from time slots list                  
+DOB | Yes | Date YYYY-MM-DD | 1999-01-01 | -                 
+Packages | Yes | String | ["MI017"] | Comma separated package ids                  
+Passport_number | No | String | 123456d12345 | Valid passport number                  
+Customer_aadhar | No | Integer | 123456123456 | Aadhaar is a 12-digit number                  
+Customer_age | No | Integer | 30 | Valid age                  
+Client_refid_additional | No | String | 12321 | Max length: 20      
 
 
-#### Request:   
+#### Request   
 
-A post request for this API endpoint will look like this:   
+A post request for this API endpoint will look like:   
    
 ```json
 {
@@ -573,7 +566,7 @@ A successful response `200 OK` will look like:
 
 Rest API endpoint: &nbsp;&nbsp; `{{host}}/api/v1/booking/open-data/`   
 
-Use this API endpoint to update booking data before the lab is assigned. if the lab is already assigned the booking order you cannot update any records.     
+This API endpoint is used to update booking data before the lab is assigned. If the lab is already assigned, you cannot update any records.     
 
 ##### Query Params    
 
